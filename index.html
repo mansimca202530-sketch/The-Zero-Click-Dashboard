@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Dashboard</title>
+    <style>
+        /* Professional Dark Theme Styling */
+        body { 
+            background: #0f172a; 
+            color: #f8fafc; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .card { 
+            background: #1e293b; 
+            padding: 40px; 
+            border-radius: 24px; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
+            text-align: center; 
+            width: 90%; 
+            max-width: 500px; 
+            border: 1px solid #334155; 
+        }
+        h1#clock { 
+            font-size: 5rem; 
+            font-weight: 800; 
+            color: #38bdf8; 
+            margin: 0; 
+            letter-spacing: -2px;
+        }
+        #date { 
+            color: #94a3b8; 
+            margin-bottom: 30px; 
+            font-size: 1.2rem; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #38bdf8;
+            font-weight: 600;
+        }
+        textarea { 
+            width: 100%; 
+            height: 180px; 
+            background: #0f172a; 
+            border: 2px solid #334155; 
+            border-radius: 12px; 
+            color: #e2e8f0; 
+            padding: 15px; 
+            font-size: 1.1rem; 
+            resize: none; 
+            outline: none; 
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        textarea:focus { 
+            border-color: #38bdf8; 
+        }
+        .status {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 10px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 id="clock">00:00:00</h1>
+        <div id="date">Loading...</div>
+        
+        <div class="note-header">
+            <span>📝 Quick Notes</span>
+        </div>
+        <textarea id="noteArea" placeholder="Type your ideas here... they stay even if you refresh!"></textarea>
+        <div class="status" id="saveStatus">Cloud-Sync Ready</div>
+    </div>
+
+    <script>
+        // 1. Digital Clock Logic
+        function updateDisplay() {
+            const now = new Date();
+            // Formats time nicely
+            document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit', hour12: false});
+            // Formats date nicely
+            document.getElementById('date').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+        }
+        setInterval(updateDisplay, 1000);
+        updateDisplay();
+
+        // 2. LocalStorage Persistence Logic
+        const area = document.getElementById('noteArea');
+        const status = document.getElementById('saveStatus');
+
+        // Load existing data when page opens
+        area.value = localStorage.getItem('user_dashboard_notes') || "";
+
+        // Save data every time the user types
+        area.addEventListener('input', () => {
+            localStorage.setItem('user_dashboard_notes', area.value);
+            status.textContent = "Saving...";
+            
+            // Visual feedback that it saved
+            setTimeout(() => {
+                status.textContent = "Saved to local memory";
+            }, 500);
+        });
+    </script>
+</body>
+</html>
